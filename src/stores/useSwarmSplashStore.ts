@@ -1,5 +1,5 @@
 // src/stores/useSwarmSplashStore.ts
-// 「群体光标启动动画」的开关。默认打开：想要安静启动的人自己去关掉。
+// 「群体光标启动动画」的开关。本仓库默认关闭：启动直接进界面，不播建造动画。
 //
 // 关掉之后启动就是原来的「首屏加载遮罩 → 直接进界面」，不再播放建造动画。
 
@@ -15,7 +15,7 @@ type SwarmSplashState = {
 };
 
 export const useSwarmSplashStore = create<SwarmSplashState>((set) => ({
-    swarmSplashEnabled: getStoredBoolean(SWARM_SPLASH_KEY, true),
+    swarmSplashEnabled: getStoredBoolean(SWARM_SPLASH_KEY, false),
     setSwarmSplashEnabled: (enabled) => {
         setStoredBoolean(SWARM_SPLASH_KEY, enabled);
         set({ swarmSplashEnabled: enabled });
