@@ -233,7 +233,7 @@ jobs:
         env:
           # folia-release.jks 里 folia 证书的 SHA-256（keytool -list -v 能看到）。
           # 换 keystore 时这里和 secrets 一起改；指纹是公开信息，不需要保密。
-          EXPECTED_CERT_SHA256: 'BC:10:0C:6E:08:EA:C6:12:44:3D:9C:96:FC:72:9A:F4:48:FD:EC:8F:E0:D3:4A:AC:B8:04:1F:57:18:ED:50:DA'
+          EXPECTED_CERT_SHA256: 'EC:34:58:5E:6D:BB:D1:75:C6:3A:83:44:BC:4F:0F:E7:BF:A3:60:B4:21:A6:8B:70:AC:45:BC:0D:10:9E:22:47'
         run: |
           set -euo pipefail
           APK="android/app/build/outputs/apk/release/app-release.apk"
