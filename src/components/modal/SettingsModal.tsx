@@ -34,7 +34,7 @@ import { type SettingsModalState, type SettingsSubviewId, type VisualizerSetting
 import { SettingsAnchorProvider, useSettingsAnchorList, useSettingsAnchorStore } from './settings/navigation/SettingsAnchorContext';
 import SettingsSearchResults from './settings/navigation/SettingsSearchResults';
 import SettingsSideList from './settings/navigation/SettingsSideList';
-import SettingsCompactNav from './settings/navigation/SettingsCompactNav';
+import SettingsTopTabs from './settings/navigation/SettingsTopTabs';
 import { settingsAnchorSubview } from '../../utils/settingsAnchorModel';
 import { buildSettingsNavGroups, findSettingsNavItem, type SettingsSectionId } from './settings/navigation/settingsNavModel';
 import { buildSettingsSearchEntries, searchSettings, type SettingsSearchEntry } from './settings/navigation/settingsNavSearch';
@@ -1176,7 +1176,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                             }}
                         />
                     ) : (
-                        <SettingsCompactNav
+                        <SettingsTopTabs
                             groups={settingsNavGroups}
                             activeId={isSearching ? null : activeTab === 'help' ? 'help' : activeSettingsSection}
                             onSelectSection={handleSelectSettingsSection}
@@ -1186,7 +1186,6 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                             onSubmitQuery={() => {
                                 if (searchHits.length > 0) handleSelectSearchHit(searchHits[0]);
                             }}
-                            isDaylight={isDaylight}
                             onClose={onClose}
                             closeLabel={t('ui.close')}
                         />
