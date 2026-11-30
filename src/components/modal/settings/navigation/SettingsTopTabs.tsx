@@ -7,7 +7,7 @@ import type { SettingsNavGroup, SettingsSectionId } from './settingsNavModel';
 // src/components/modal/settings/navigation/SettingsTopTabs.tsx
 // 顶部横排标签导航：最上一行是搜索框 + 关闭，下面是平铺的分类标签带（可横向滚动），
 // 分组之间用一根细线隔开，末尾接「帮助」。窄屏（手机）用它替代原来的左抽屉。
-// 控件一律走设置 kit 的 Button —— 手写 <button> 会被 ci/uiPolicy 判红。
+// 控件一律走设置 kit 的 Button —— 手写原生控件标签会被 ci/uiPolicy 判红（注释里也别写）。
 
 type SettingsTopTabsProps = {
     groups: SettingsNavGroup[];
