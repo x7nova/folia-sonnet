@@ -1,11 +1,13 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '../kit';
 import SettingsSearchField from './SettingsSearchField';
 import type { SettingsNavGroup, SettingsSectionId } from './settingsNavModel';
 // src/components/modal/settings/navigation/SettingsTopTabs.tsx
-// 顶部横排标签导航：搜索框在最上一行，分类平铺成一条可横向滚动的标签带，
-// 分组之间用一根细线隔开，最后跟上「帮助」。窄屏（手机）用它替代左抽屉。
+// 顶部横排标签导航：最上一行是搜索框 + 关闭，下面是平铺的分类标签带（可横向滚动），
+// 分组之间用一根细线隔开，末尾接「帮助」。窄屏（手机）用它替代原来的左抽屉。
+// 控件一律走设置 kit 的 Button —— 手写 <button> 会被 ci/uiPolicy 判红。
 
 type SettingsTopTabsProps = {
     groups: SettingsNavGroup[];
@@ -31,12 +33,6 @@ export const SettingsTopTabs: React.FC<SettingsTopTabsProps> = ({
     closeLabel,
 }) => {
     const { t } = useTranslation();
-    const tabClass = (active: boolean) =>
-        `st-t-fast flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
-            active
-                ? 'bg-[var(--st-fill2)] text-[color:var(--st-t1)]'
-                : 'text-[color:var(--st-t2)] hover:bg-[var(--st-fill)] hover:text-[color:var(--st-t1)]'
-        }`;
 
     return (
         <>
@@ -47,16 +43,7 @@ export const SettingsTopTabs: React.FC<SettingsTopTabsProps> = ({
                     onSubmitQuery={onSubmitQuery}
                     className="min-w-0 flex-1"
                 />
-                <button
-                    type="button"
-                    onClick={onClose}
-                    aria-label={closeLabel}
-                    title={closeLabel}
-                    data-testid="settings-close"
-                    className="st-t-fast grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[color:var(--st-t2)] transition-colors hover:bg-[var(--st-fill)] hover:text-[color:var(--st-t1)]"
-                >
-                    <X size={16} />
-                </button>
+                <Button icon={X} tip={closeLabel} onClick={onClose} />
             </div>
             <nav
                 aria-label={t('options.settingsNavMenu')}
@@ -69,35 +56,25 @@ export const SettingsTopTabs: React.FC<SettingsTopTabsProps> = ({
                         {index > 0 && (
                             <span className="mx-1 h-4 w-px shrink-0 bg-[var(--st-line)]" aria-hidden="true" />
                         )}
-                        {group.items.map(item => {
-                            const Icon = item.icon;
-                            const active = activeId === item.id;
-                            return (
-                                <button
-                                    key={item.id}
-                                    type="button"
-                                    onClick={() => onSelectSection(item.id)}
-                                    aria-current={active ? 'page' : undefined}
-                                    data-testid={`settings-tab-${item.id}`}
-                                    className={tabClass(active)}
-                                >
-                                    <Icon size={14} />
-                                    <span className="whitespace-nowrap">{item.label}</span>
-                                </button>
-                            );
-                        })}
+                        {group.items.map(item => (
+                            <Button
+                                key={item.id}
+                                icon={item.icon}
+                                onClick={() => onSelectSection(item.id)}
+                                variant={activeId === item.id ? 'primary' : 'fill'}
+                            >
+                                {item.label}
+                            </Button>
+                        ))}
                     </React.Fragment>
                 ))}
                 <span className="mx-1 h-4 w-px shrink-0 bg-[var(--st-line)]" aria-hidden="true" />
-                <button
-                    type="button"
+                <Button
                     onClick={onSelectHelp}
-                    aria-current={activeId === 'help' ? 'page' : undefined}
-                    data-testid="settings-tab-help"
-                    className={tabClass(activeId === 'help')}
+                    variant={activeId === 'help' ? 'primary' : 'fill'}
                 >
-                    <span className="whitespace-nowrap">{t('help.title')}</span>
-                </button>
+                    {t('help.title')}
+                </Button>
             </nav>
         </>
     );
