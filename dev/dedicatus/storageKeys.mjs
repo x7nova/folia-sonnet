@@ -383,8 +383,6 @@ export const STORAGE_KEYS = [
     'web:remote_control_text_shade',
     'web:remote_video_export_preset_values',
     'web:render_pixel_ratio',
-    'web:rhine-resume',
-    'web:rhine_card_visualizer',
     'web:scene_id',
     'web:scene_options',
     'web:scene_room_output',
