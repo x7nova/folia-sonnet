@@ -117,13 +117,12 @@ export const AI_SETTINGS_CHANGED_EVENT = 'folia-ai-settings-changed';
 
 export const DEFAULT_AI_SETTINGS: AiSettings = {
     /*
-     * 默认免费渠道。
+     * 默认 DeepSeek。
      *
-     * 装好就能生成主题是这个应用的底线：让新用户先去申请一个 Key 才能看到第一套主题，
-     * 那第一屏永远是空的。所以默认选中 foliawork（地址与凭据都写死在包里，零配置），
-     * 它在设置页排在最前面；想要更高质量的人再自己去选别家并填 Key。
+     * 免费渠道（foliawork）的服务器已停止维护，签到与额度都不再可用，已从服务商列表移除；
+     * 默认落回一家需要自己填 Key 的服务商，用户也可以随时换成别家。
      */
-    provider: 'foliawork',
+    provider: 'deepseek',
     geminiApiKey: '',
     // 留空 = 用默认地址。写成常量反而会让「用户清空输入框」和「用默认」变成两回事。
     geminiApiUrl: '',
