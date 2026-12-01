@@ -301,6 +301,8 @@ class MainActivity : BridgeActivity() {
         android.webkit.WebView.setWebContentsDebuggingEnabled(true)
 
         attachYtmSignInLauncher()
+        // 灵动岛：打开应用就先挂一次（有悬浮窗权限时），确认窗口能建起来。
+        FoliaIslandOverlay.attach(this)
 
         checkWebViewSupport()
         applyImmersiveMode()
