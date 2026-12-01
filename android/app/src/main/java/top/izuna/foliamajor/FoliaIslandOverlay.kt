@@ -47,6 +47,8 @@ object FoliaIslandOverlay {
     private var params: WindowManager.LayoutParams? = null
     private var appContext: Context? = null
     private var lastArtwork: Bitmap? = null
+    /** 挂上之后的头十几秒即使没在播放也显示一行占位字，方便确认窗口到底有没有建起来。 */
+    private var placeholderUntil = 0L
 
     private val handler = Handler(Looper.getMainLooper())
     private val tick = object : Runnable {
@@ -75,6 +77,7 @@ object FoliaIslandOverlay {
             return
         }
         if (added) return
+        placeholderUntil = android.os.SystemClock.elapsedRealtime() + 15000L
         handler.post {
             try {
                 addIsland(app)
@@ -202,7 +205,14 @@ object FoliaIslandOverlay {
         if (!added) return
         val snapshot = try { FoliaPlaybackService.snapshot() } catch (error: Throwable) { null }
         if (snapshot == null) {
-            container?.alpha = 0.6f
+            if (android.os.SystemClock.elapsedRealtime() < placeholderUntil) {
+                container?.alpha = 1f
+                titleView?.text = "灵动岛已就位"
+                artistView?.text = "当前没有在播放"
+            } else {
+                // 没在播放就把窗口藏起来（不摘，摘了轮询就停了，下一首歌不会自己回来）
+                container?.alpha = 0f
+            }
             return
         }
         container?.alpha = 1f
