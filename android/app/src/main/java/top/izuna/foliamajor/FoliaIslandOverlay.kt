@@ -58,6 +58,18 @@ object FoliaIslandOverlay {
         }
     }
 
+    /** 落到文件里的一句诊断，用户用文件管理器就能读到。 */
+    private fun note(context: Context, text: String) {
+        try {
+            val dir = context.getExternalFilesDir(null) ?: context.filesDir
+            java.io.File(dir, "island.log").appendText(
+                java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.US).format(java.util.Date()) +
+                    "  " + text + "\n")
+        } catch (error: Throwable) {
+            Log.w(TAG, "could not write the island note", error)
+        }
+    }
+
     private fun dp(ctx: Context, value: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), ctx.resources.displayMetrics).toInt()
 
@@ -74,15 +86,19 @@ object FoliaIslandOverlay {
         val app = context.applicationContext
         if (!canDraw(app)) {
             Log.i(TAG, "overlay permission not granted; island stays off")
+            note(app, "跳过：没有悬浮窗权限")
             return
         }
+        note(app, "准备挂载（已有权限）")
         if (added) return
         placeholderUntil = android.os.SystemClock.elapsedRealtime() + 15000L
         handler.post {
             try {
                 addIsland(app)
+                note(app, "已挂上窗口")
             } catch (error: Throwable) {
                 Log.w(TAG, "could not add the island", error)
+                note(app, "添加窗口失败：" + error::class.java.simpleName + " " + (error.message ?: ""))
                 removeIsland()
             }
         }
