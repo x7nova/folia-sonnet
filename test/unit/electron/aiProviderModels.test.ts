@@ -13,7 +13,7 @@ const storeWith = (settings: Record<string, unknown>) => ({ get: (name: string) 
 
 describe('provider presets and migration', () => {
     it('includes the requested providers and keeps custom last', () => {
-        expect(AI_PROVIDER_PRESETS.map(p => p.id)).toEqual(['qwen', 'anthropic', 'deepseek', 'foliawork', 'gemini', 'kimi', 'openai', 'tencentcloud', 'mimo', 'glm', 'custom']);
+        expect(AI_PROVIDER_PRESETS.map(p => p.id)).toEqual(['qwen', 'anthropic', 'deepseek', 'gemini', 'kimi', 'openai', 'tencentcloud', 'mimo', 'glm', 'custom']);
     });
     it('preserves old compatible connections and infers the provider from the host', () => {
         expect(resolveAiProviderPreset({}).id).toBe('gemini');
