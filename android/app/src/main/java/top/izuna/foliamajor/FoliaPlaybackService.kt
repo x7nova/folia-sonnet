@@ -265,6 +265,7 @@ class FoliaPlaybackService : android.app.Service() {
         foregrounded = false
         cachedNotification = null
         createNotificationChannel()
+        FoliaIslandOverlay.attach(this)
         // 就地前台化，**在任何可能卡住的工作之前**。
         //
         // Android 要求 startForegroundService() 之后 5 秒内调用 startForeground()，
@@ -773,6 +774,7 @@ class FoliaPlaybackService : android.app.Service() {
 
     override fun onDestroy() {
         running = false
+        FoliaIslandOverlay.detach()
         // 实例要没了：先把会话收尾写死。这一拍之后再没有任何机会，所以位置那条走同步写。
         persistPositionSnapshot(commit = true)
         persistQueueSnapshot()
