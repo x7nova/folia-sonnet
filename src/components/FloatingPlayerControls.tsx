@@ -990,7 +990,7 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
 };
 
 /** 展开视图里进度那一行在网格中的位置；HiFi 路线和 Web 路线共用。 */
-const PROGRESS_ROW_CLASS = 'col-span-3 row-start-3 w-full px-2 sm:col-start-2 sm:col-span-1 sm:row-start-2';
+const PROGRESS_ROW_CLASS = 'col-span-3 row-start-2 w-full px-2 sm:col-start-2 sm:col-span-1';
 
 // 展开视图组件
 interface ExpandedViewProps {
@@ -1052,11 +1052,11 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
     );
 
     return (
-        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-x-2 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 sm:gap-y-2">
+        <div className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 sm:gap-x-4 sm:gap-y-2">
             {/* Desktop Layout - responsive grid positions apply from the sm breakpoint */}
             {/* Mobile Layout - base grid positions apply below the sm breakpoint */}
             {/* Row 1: Centered Title */}
-            <div className="col-span-3 row-start-1 min-w-0 px-2 sm:col-start-2 sm:col-span-1">
+            <div className="col-start-2 row-start-1 min-w-0 px-1 sm:px-2">
                 {trackNavigation ? (
                     <TrackTitleNavigator
                         title={currentSong?.name || noTrackText}
@@ -1087,7 +1087,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
                     onTogglePlay();
                 }}
                 disabled={!canTogglePlay || controlsDisabled}
-                className={`col-start-2 row-start-2 flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full border-none bg-(--text-primary) text-black shadow-lg transition-transform sm:col-start-1 sm:row-start-1 sm:row-span-2 ${controlsDisabled ? 'cursor-not-allowed opacity-45' : 'hover:scale-105'}`}
+                className={`col-start-1 row-start-1 flex h-10 w-10 shrink-0 justify-self-start sm:h-12 sm:w-12 items-center justify-center rounded-full border-none bg-(--text-primary) text-black shadow-lg transition-transform sm:col-start-1 sm:row-start-1 sm:row-span-2 ${controlsDisabled ? 'cursor-not-allowed opacity-45' : 'hover:scale-105'}`}
                 style={{ backgroundColor: primaryColor, color: 'var(--bg-color)' }}
             >
                 {playerState === PlayerState.PLAYING ? (
@@ -1100,7 +1100,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
             {/* 两个可自定义槽位。默认仍是循环模式 + 歌词时间轴，和改动前一致。 */}
             <div
                 data-ponder-slots
-                className="contents sm:col-start-3 sm:row-start-1 sm:row-span-2 sm:flex sm:items-center sm:gap-1"
+                className="col-start-3 row-start-1 flex items-center gap-1 justify-self-end sm:row-span-2"
             >
                 <PlayerControlSlotButton
                     actionId={slotPrimary}
@@ -1108,7 +1108,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
                     primaryColor={primaryColor}
                     isDaylight={isDaylight}
                     controlsDisabled={controlsDisabled}
-                    className="col-start-1 row-start-2 justify-self-end sm:justify-self-auto"
+                    className="sm:justify-self-auto"
                     onCustomize={onCustomizePrimary}
                 />
 
@@ -1118,7 +1118,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
                     primaryColor={primaryColor}
                     isDaylight={isDaylight}
                     controlsDisabled={controlsDisabled}
-                    className="col-start-3 row-start-2 justify-self-start sm:justify-self-auto"
+                    className="sm:justify-self-auto"
                     onCustomize={onCustomizeSecondary}
                 />
             </div>
