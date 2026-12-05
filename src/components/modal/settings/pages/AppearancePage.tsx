@@ -2,57 +2,28 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 import { getVisualizerModeLabel } from '../../../visualizer/registry';
-import { usePlayerChromeSettingsStore } from '../../../../stores/usePlayerChromeSettingsStore';
-import { openSettings } from '../../../../stores/useSettingsModalStore';
 import { useThemeSettingsStore } from '../../../../stores/useThemeSettingsStore';
 import { useVisualizerSettingsStore } from '../../../../stores/useVisualizerSettingsStore';
-import { openAIEndpointOf } from '../../../../utils/openAIEndpoint';
-import { Button, FoldedGroup, Group, NumberField, Reveal, Row, Segmented, TextField, Toggle, Value, parseNumberText, type SettingsOptionDef } from '../kit';
-import { settingsAnchorSubview } from '../../../../utils/settingsAnchorModel';
-import { isCapacitorAndroid } from '../../../../platform/runtime';
-import { settingsCardClassFor } from '../settingsCardClasses';
-import AndroidForceLandscapeSetting from '../AndroidForceLandscapeSetting';
-import LyricFlatSetting from '../LyricFlatSetting';
-import LyricsWallpaperSettingsSection from '../LyricsWallpaperSettingsSection';
-import { AI, LYRICS_WALLPAPER_OPTIONS, LYRICS, LYRICS_WALLPAPER, O, SONG_THEME, THEME, VIEW } from './appearance/options';
-import AiProviderSettings from '../AiProviderSettings';
-import { AiConnectionTestReply, useAiConnectionTest } from './AiConnectionTest';
-import { useSettingsPage, type AiApiKeyName } from './settingsPageContext';
+import { Button, Group, Reveal, Row, Segmented, Toggle, Value, type SettingsOptionDef } from '../kit';
+import { openMarketPanel } from './integration/market/MarketEntryButton';
+import { LYRICS, O, SONG_THEME, THEME, WALLPAPER } from './appearance/options';
+import { useSettingsPage } from './settingsPageContext';
 
 // src/components/modal/settings/pages/AppearancePage.tsx
-// The 外观 page: which lyric animation the player uses, which scene (its window holds each scene's
-// settings and sound tracing), light or dark, the colour theme, how a
-// song's own theme is made and applied, and (desktop app) the AI provider that makes those themes.
+// The 外观 page, trimmed to three groups: which lyric animation the player uses, light or dark and
+// the colour theme, and how a song's own theme is made and applied. The wallpaper / overlay groups
+// were dropped; only「在所有应用上叠加」and the font market stay, because both are daily switches.
 // The lyric animation workbench and the theme colour editor are the existing overlays; their rows
 // here only open them.
 
-/** What the search can find on this page: the rows declared above, plus the wallpaper section's. */
-export const OPTIONS: SettingsOptionDef[] = [...Object.values(O), ...LYRICS_WALLPAPER_OPTIONS];
-
-/**
- * 歌词动态壁纸那一节（fork 独有，Android 专有）。
- *
- * 上游把外观页重画成 kit 的一排 Row，这一节还是老式的行 + 滑条，塞不进 kit 的 Row，
- * 所以整块挂在「歌词动画」那一组下面；组件内部非安卓直接返回 null，这里不用再判端。
- * 它整块落在这一组的 kit 卡片里，所以不自己画卡、不自己带边框；里面的开关、分段器、
- * 按钮都用 kit 的那几个，跟下面「主题」「歌曲主题」两组是同一副样子。
- *
- * 滑条不再从外面传长相了：那一串 `rangeInputClass` 是给原生 input 的
- * `::-webkit-slider-thumb` 伪元素写的，还写死了 `bg-white` / `bg-zinc-700` ——
- * 换成组件库的滑杆之后这些类既不起作用，又会和主题色打架，所以删掉。
- * 现在整节里的滑条和设置窗口别处是同一个控件、同一套配色。
- */
-const LyricsWallpaperSection: React.FC<{ isDaylight: boolean }> = ({ isDaylight }) => (
-    <LyricsWallpaperSettingsSection
-        isDaylight={isDaylight}
-    />
-);
+/** What the search can find on this page. */
+export const OPTIONS: SettingsOptionDef[] = [...Object.values(O), WALLPAPER.overlayAllApps, WALLPAPER.font];
 
 type DaylightChoice = 'light' | 'dark' | 'system';
 
 const AppearancePage: React.FC = () => {
     const { t } = useTranslation();
-    const { isElectron, themeControls, onOpenVisPlayground, onOpenThemePark } = useSettingsPage();
+    const { themeControls, onOpenVisPlayground, onOpenThemePark } = useSettingsPage();
     const { isDaylight, followSystemTheme, setDaylightPreference, setFollowSystemTheme } = useThemeSettingsStore(useShallow(state => ({
         isDaylight: state.isDaylight,
         followSystemTheme: state.followSystemTheme,
@@ -61,32 +32,21 @@ const AppearancePage: React.FC = () => {
     })));
     const visualizerMode = useVisualizerSettingsStore(state => state.visualizerMode);
     const randomEnabled = useVisualizerSettingsStore(state => state.randomVisualizerModePerSong);
-    const keywordColoringEnabled = useVisualizerSettingsStore(state => state.keywordColoringEnabled);
-    const handleSetKeywordColoringEnabled = useVisualizerSettingsStore(state => state.handleSetKeywordColoringEnabled);
-    const nativeBlurEnabled = usePlayerChromeSettingsStore(state => state.enablePlayerPageNativeBlur);
+    const overlayAllApps = useVisualizerSettingsStore(state => state.wallpaperOverlayAllApps);
+    const onToggleOverlayAllApps = useVisualizerSettingsStore(state => state.handleToggleWallpaperOverlayAllApps);
 
     return (
         <>
             <Group def={LYRICS} bare>
-                {nativeBlurEnabled && <Row notice={t('options.nativeBlurBackgroundNotice')} />}
                 <Row option={O.lyricsAnimation} hint={t('options.lyricsRendererDesc')} onClick={onOpenVisPlayground}>
                     <Value>{randomEnabled ? t('ui.visualizerRandom') : getVisualizerModeLabel(visualizerMode, t)}</Value>
                 </Row>
-            </Group>
-
-            {/* 歌词动态壁纸单独一张卡：不再和上面「歌词动画样式」挤在同一张里。
-                整节只有安卓画（组件内部也判了一次），非安卓连空卡都别留。 */}
-            {isCapacitorAndroid() && (
-                <Group def={LYRICS_WALLPAPER}>
-                    <LyricsWallpaperSection isDaylight={isDaylight} />
-                </Group>
-            )}
-
-            {/* 显示那三项：排在歌词那组之后、主题之前；每行自带左右两栏的行式排布。
-                液态玻璃的开关与参数在「性能与动效」页那一组里（它同时是性能设置）。 */}
-            <Group def={VIEW}>
-                <LyricFlatSetting />
-                <AndroidForceLandscapeSetting />
+                <Row option={WALLPAPER.overlayAllApps}>
+                    <Toggle checked={overlayAllApps} onChange={onToggleOverlayAllApps} />
+                </Row>
+                <Row option={WALLPAPER.font}>
+                    <Button onClick={() => openMarketPanel('font')}>{t('options.fontMarket')}</Button>
+                </Row>
             </Group>
 
             <Group def={THEME}>
@@ -147,20 +107,6 @@ const AppearancePage: React.FC = () => {
                         onChange={themeControls.onChangeThemeGenerationSource}
                     />
                 </Row>
-                <Reveal when={themeControls.aiApiKeyStatus === 'missing'}>
-                    <Row sub notice={t('options.themeGenerationSourceAiUnavailable')}>
-                        <Button onClick={() => openSettings('options', settingsAnchorSubview('electronSettings'), null, 'electronSettings')}>
-                            {t('options.configureAiApiKey')}
-                        </Button>
-                    </Row>
-                </Reveal>
-                {/*
-                    非桌面端（安卓 / 网页）没有主进程那套 AI 设置：凭据由用户自己填、存在本机，
-                    AI 主题生成因此才有第三条路（services/aiThemeClient.ts）。桌面端继续走主进程设置。
-                */}
-                {!isElectron && (
-                    <Row below={<AiProviderSettings settingsCardClass={settingsCardClassFor(isDaylight)} isDaylight={isDaylight} />} />
-                )}
                 <Row option={O.preferCustom} hint={t('options.preferCustomThemeDesc')}>
                     <Toggle
                         checked={themeControls.isCustomThemePreferred}
@@ -168,12 +114,7 @@ const AppearancePage: React.FC = () => {
                         disabled={!themeControls.hasCustomTheme}
                     />
                 </Row>
-                <Row option={O.keywordColoring} note={t('options.keywordColoringDesc')}>
-                    <Toggle checked={keywordColoringEnabled} onChange={handleSetKeywordColoringEnabled} />
-                </Row>
             </Group>
-
-            {isElectron && <AiProviderSettings settingsCardClass={settingsCardClassFor(isDaylight)} isDaylight={isDaylight} />}
         </>
     );
 };
