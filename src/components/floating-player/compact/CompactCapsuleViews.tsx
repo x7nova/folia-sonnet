@@ -131,6 +131,8 @@ type CompactCollapsedViewProps = {
 /** 收起的紧凑胶囊：56 高，左半边在信息态和进度态之间交叉淡入，右半边（播放、挂件位）不动。 */
 export const CompactCollapsedView: React.FC<CompactCollapsedViewProps> = ({ info, cover, progressLeading, renderProgress, playButton, hasCompanion, primaryColor }) => (
     <div className="flex h-12 w-full items-center gap-1.5 px-2 sm:h-14 sm:gap-2" data-compact-capsule="rest">
+        {/* 播放键放在最左（参考图的样子），后面才是封面与歌名。 */}
+        {playButton}
         {/* compact-swap：从展开收回来时这一块淡入（bottomDock.css），不瞬间替换。 */}
         <div className="compact-swap relative h-full min-w-0 flex-1">
             <AnimatePresence initial={false}>
@@ -174,7 +176,6 @@ export const CompactCollapsedView: React.FC<CompactCollapsedViewProps> = ({ info
                 )}
             </AnimatePresence>
         </div>
-        {playButton}
         {hasCompanion && (
             <>
                 <span aria-hidden className="h-6 w-px shrink-0 bg-current opacity-15" style={{ color: primaryColor }} />
