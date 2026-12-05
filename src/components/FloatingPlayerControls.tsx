@@ -736,7 +736,7 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
                         // 紧凑档：两侧各留 12，最宽 520（再加模组的加宽量）；bottomDock.css 里挂件的位置按同一组数算。
                         ? 'max-w-[min(calc(544px_+_var(--folium-player-bar-extra,0px)),100vw)] px-3'
                         : currentView === 'home'
-                            ? 'max-w-[calc(100vw-120px)] md:max-w-[min(calc(32rem_+_var(--folium-player-bar-extra,0px)),calc(100vw-120px))]'
+                            ? 'max-w-[calc(100vw-20px)] md:max-w-[min(calc(32rem_+_var(--folium-player-bar-extra,0px)),calc(100vw-120px))]'
                             : 'max-w-[min(calc(32rem_+_var(--folium-player-bar-extra,0px)),100vw)] px-4'}`}
                 style={{ bottom: bottomBarBottomPx }}
                 onUpdate={invalidateLayout}
@@ -1052,7 +1052,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
     );
 
     return (
-        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-x-4 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-x-2 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 sm:gap-y-2">
             {/* Desktop Layout - responsive grid positions apply from the sm breakpoint */}
             {/* Mobile Layout - base grid positions apply below the sm breakpoint */}
             {/* Row 1: Centered Title */}
@@ -1074,7 +1074,7 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
                         disabled={controlsDisabled}
                     />
                 ) : (
-                    <div className="truncate text-center text-sm font-bold select-none" style={{ color: primaryColor }}>
+                    <div className="truncate text-center text-[13px] font-bold select-none sm:text-sm" style={{ color: primaryColor }}>
                         {currentSong?.name || noTrackText}
                     </div>
                 )}
@@ -1087,13 +1087,13 @@ const ExpandedView: React.FC<ExpandedViewProps> = ({
                     onTogglePlay();
                 }}
                 disabled={!canTogglePlay || controlsDisabled}
-                className={`col-start-2 row-start-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-none bg-(--text-primary) text-black shadow-lg transition-transform sm:col-start-1 sm:row-start-1 sm:row-span-2 ${controlsDisabled ? 'cursor-not-allowed opacity-45' : 'hover:scale-105'}`}
+                className={`col-start-2 row-start-2 flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full border-none bg-(--text-primary) text-black shadow-lg transition-transform sm:col-start-1 sm:row-start-1 sm:row-span-2 ${controlsDisabled ? 'cursor-not-allowed opacity-45' : 'hover:scale-105'}`}
                 style={{ backgroundColor: primaryColor, color: 'var(--bg-color)' }}
             >
                 {playerState === PlayerState.PLAYING ? (
-                    <Pause size={20} fill="currentColor" />
+                    <Pause size={18} fill="currentColor" />
                 ) : (
-                    <Play size={20} fill="currentColor" className="ml-1" />
+                    <Play size={18} fill="currentColor" className="ml-0.5 sm:ml-1" />
                 )}
             </button>
 
