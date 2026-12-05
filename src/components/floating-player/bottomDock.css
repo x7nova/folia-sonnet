@@ -36,12 +36,11 @@
     transition: translate 480ms var(--dock-ease), scale 480ms var(--dock-ease);
 }
 
-/* 面板按钮：48 的圆缩成 40，右边贴胶囊右内边 8，竖直居中在 56 高的胶囊里（中心离底 16 + 28 = 44；原来是 32 + 24）。
-   缩放的原点是按钮自己的中心，所以平移只管中心：中心离右边从 edge-pad + 24 挪到 capsule-right + 8 + 20。 */
+/* 面板按钮：手机档不再贴到胶囊右端（会压住播放键），改成独立浮在胶囊**上方**。
+   横向不动（留在右边原来的位置），只往上抬一截：胶囊高 48 + 底距 32 + 间隔 12 ≈ 92，取 88。 */
 .dock-companion--panel.is-docked {
-    translate: calc(var(--dock-edge-pad) - var(--dock-capsule-right) - 4px) 12px;
-    scale: 0.8333;
-    transform-origin: calc(100% - var(--dock-edge-pad) - 24px) 50%;
+    translate: 0 -88px;
+    scale: 1;
 }
 
 /* 墙工具按钮的 dock（WallToolsDock）平时是 z-10，在进度条胶囊（z-60）下面；挂到胶囊上时提到胶囊上面一层，
@@ -52,13 +51,14 @@
 
 /* 墙工具按钮：根节点（连同上方的面板与浮岛）平移，按钮自己缩放（SlideActionButton 的 docked 外观，原点在右边）。
    原来右边 16 / 24、中心离底 base + 24，挂上后右边是胶囊右内边 8、中心离底 44。 */
+/* 墙工具按钮同样只往上抬，不再横着挤到胶囊右端，避免和播放键抢位置。 */
 .dock-companion--wall-tools.is-docked {
-    translate: calc(var(--dock-wall-tools-right) - var(--dock-capsule-right) - 8px) calc(var(--dock-wall-tools-base) - 20px);
+    translate: 0 -88px;
 }
 
 /* 面板（PanelShell 的外层）：右边和胶囊右边对齐，底边在胶囊顶上 10（82 = 16 + 56 + 10；原来是 32 + 60）。 */
 .dock-companion--panel-surface.is-docked {
-    translate: calc(var(--dock-edge-pad) - var(--dock-capsule-right)) 10px;
+    translate: 0 -88px;
 }
 
 .dock-companion--panel-surface.is-docked [data-testid='unified-panel-surface'] {
