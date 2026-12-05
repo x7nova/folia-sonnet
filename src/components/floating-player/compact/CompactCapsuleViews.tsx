@@ -71,11 +71,11 @@ export const CompactCover: React.FC<CompactCoverProps> = ({ coverUrl, isDaylight
     const action = locate ? locate.run : onActivate;
     const label = locate ? locate.title : activateLabel;
     const face = locateOnly && locate ? (
-        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-current/10">
+        <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-current/10 sm:h-10 sm:w-10">
             <Crosshair size={18} style={{ color: locate.isHere ? 'var(--text-accent)' : undefined }} />
         </span>
     ) : (
-        <span className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ${isDaylight ? 'bg-zinc-200' : 'bg-zinc-800'}`}>
+        <span className={`relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full sm:h-10 sm:w-10 ${isDaylight ? 'bg-zinc-200' : 'bg-zinc-800'}`}>
             {src
                 ? <img key={src} src={src} alt="" aria-hidden decoding="async" draggable={false} onError={() => setBrokenUrl(src)} className="absolute inset-0 h-full w-full object-cover" />
                 : <Music size={16} className={isDaylight ? 'text-black/35' : 'text-white/35'} />}
@@ -130,7 +130,7 @@ type CompactCollapsedViewProps = {
 
 /** 收起的紧凑胶囊：56 高，左半边在信息态和进度态之间交叉淡入，右半边（播放、挂件位）不动。 */
 export const CompactCollapsedView: React.FC<CompactCollapsedViewProps> = ({ info, cover, progressLeading, renderProgress, playButton, hasCompanion, primaryColor }) => (
-    <div className="flex h-14 w-full items-center gap-2 px-2" data-compact-capsule="rest">
+    <div className="flex h-12 w-full items-center gap-1.5 px-2 sm:h-14 sm:gap-2" data-compact-capsule="rest">
         {/* compact-swap：从展开收回来时这一块淡入（bottomDock.css），不瞬间替换。 */}
         <div className="compact-swap relative h-full min-w-0 flex-1">
             <AnimatePresence initial={false}>
@@ -230,7 +230,7 @@ export const CompactExpandedView: React.FC<CompactExpandedViewProps> = ({
         )}
         <div className="compact-reveal min-w-0 px-2">{titleRow}</div>
         <div className="compact-reveal min-w-0 px-3">{progressRow}</div>
-        <div className="flex h-12 items-center gap-2 px-1">
+        <div className="flex h-10 items-center gap-2 px-1 sm:h-12">
             {cover}
             {/* 这一块自己是容器：窄到两行字只剩三四个字符（约 360 以下的手机）时不写字，两个槽位在封面和播放键之间匀开。 */}
             <div className="compact-swap @container min-w-0 flex-1">
